@@ -1,6 +1,6 @@
 {
    "name": "@antti5/cmd-line-args",
-   "version": "0.1.1",
+   "version": "0.2.0",
    "description": "Tiny wrapper for \"command-line-args\" and \"command-line-usage\"",
    "type": "module",
    "main": "cmdLineArgs.js",
@@ -14,8 +14,16 @@
       "url": "https://github.com/antti5/cmd-line-args/issues"
    },
    "homepage": "https://github.com/antti5/cmd-line-args#readme",
+   "scripts": {
+      "eslint": "eslint . --ignore-pattern \"node_modules/*\""
+   },
    "dependencies": {
       "command-line-args": "6.0.2",
       "command-line-usage": "7.0.4"
+   },
+   "devDependencies": {
+      "@eslint/js": "10.0.1",
+      "eslint": "10.7.0",
+      "globals": "17.7.0"
    }
 }
