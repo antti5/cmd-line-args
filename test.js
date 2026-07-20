@@ -1,10 +1,15 @@
 import cmdLineArgs from './cmdLineArgs.js';
 
-const args = cmdLineArgs('jgrep', 'JSON grep', [
-   { name: 'pattern', positional: true },
-   { name: 'file', positional: true, multiple: true },
-   { name: 'foo', alias: 'f', type: Boolean },
-   { name: 'bar', alias: 'b', type: Boolean }
-]);
+const args = cmdLineArgs(
+   'grep',
+   'Search for patterns in input',
+   [
+      { name: 'pattern', positional: true, mandatory: true },
+      { name: 'file', positional: true, multiple: true },
+      { name: 'invert', alias: 'v', type: Boolean, description: 'Print non-matching lines' },
+      { name: 'before', alias: 'B', type: Number, description: 'Print lines before context' },
+      { name: 'after', alias: 'A', type: Number, description: 'Print lines after context' }
+   ]
+);
 
 console.log(args);
