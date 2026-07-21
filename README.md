@@ -42,6 +42,8 @@ In the following example there are two positional arguments, the latter of which
        ]
     );
 
+The return value of the `cmdLineArgs` function exactly like from [command-line-args](https://github.com/75lb/command-line-args).
+
 If the program is run without any arguments, the program automatically exits and the following output is printed to guide the user:
 
     Missing positional argument: pattern
