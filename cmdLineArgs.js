@@ -141,13 +141,17 @@ const cmdLineArgs = (name, description, optionDefinitions, { noHelp = false } = 
       if (mandatory && (multiple ? args[name].length === 0 : name in args === false))
          fail('Missing positional argument:', util.styleText(['underline'], name));
 
-   for (const { name, alias, type, mandatory } of namedArgs)
+   for (const { name, alias, type, mandatory, defaultOption } of namedArgs)
       if (mandatory && name in args === false)
-         fail(
-            'Missing mandatory argument:',
-            (alias ? `${util.styleText(['bold'], '-' + alias)}, ` : '') + util.styleText(['bold'], `--${name}`),
-            type === Boolean ? '' : util.styleText(['underline'], type?.name.toLowerCase() ?? 'string')
-         );
+         if (defaultOption)
+            fail('Missing mandatory argument:', util.styleText(['underline'], name));
+         else
+            fail(
+               'Missing mandatory argument:',
+               (alias ? `${util.styleText(['bold'], '-' + alias)}, ` : ''),
+               util.styleText(['bold'], '--' + name),
+               type === Boolean ? '' : util.styleText(['underline'], type?.name.toLowerCase() ?? 'string')
+            );
 
    /* Finally, check that no NaNs are returned */
 
