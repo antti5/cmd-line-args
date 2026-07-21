@@ -33,8 +33,8 @@ const cmdLineArgs = (name, description, optionDefinitions, { noHelp = false } = 
 
    /* Validate option definitions for added syntax */
 
-   if (optionDefinitions.some(arg => arg.defaultOption) && optionDefinitions.some(arg => arg.positional))
-      throw new Error('Option definitions cannot contain both "defaultOption" and "positional"');
+   if (optionDefinitions.some(arg => arg.defaultOption))
+      throw new Error('"defaultOption" is not supported; use "positional" instead');
 
    if (optionDefinitions.filter(arg => arg.positional).slice(0, -1).some(arg => arg.multiple))
       throw new Error('Only last "positional" argument can have "multiple"');
@@ -64,11 +64,11 @@ const cmdLineArgs = (name, description, optionDefinitions, { noHelp = false } = 
             content: description
          });
 
-      if (remaining.some(arg => arg.defaultOption || arg.positional))
+      if (remaining.some(arg => arg.positional)) {
          usageInput.push({
             header: 'Synopsis',
             content: `$ ${name} ` +
-               _.remove(remaining, arg => arg.defaultOption || arg.positional)
+               remaining.filter(arg => arg.positional)
                   .map(arg =>
                      (arg.mandatory ? '' : '[') +
                      `{underline ${arg.name}}` +
@@ -77,6 +77,11 @@ const cmdLineArgs = (name, description, optionDefinitions, { noHelp = false } = 
                   )
                   .join(' ')
          });
+         usageInput.push({
+            header: 'Positional arguments',
+            content: _.remove(remaining, arg => arg.positional).map(({ name, description }) => ({ name: `{underline ${name}}`, summary: description }))
+         });
+      }
 
       if (remaining.some(arg => arg.mandatory))
          usageInput.push({
@@ -141,17 +146,14 @@ const cmdLineArgs = (name, description, optionDefinitions, { noHelp = false } = 
       if (mandatory && (multiple ? args[name].length === 0 : name in args === false))
          fail('Missing positional argument:', util.styleText(['underline'], name));
 
-   for (const { name, alias, type, mandatory, defaultOption } of namedArgs)
+   for (const { name, alias, type, mandatory } of namedArgs)
       if (mandatory && name in args === false)
-         if (defaultOption)
-            fail('Missing mandatory argument:', util.styleText(['underline'], name));
-         else
-            fail(
-               'Missing mandatory argument:',
-               (alias ? `${util.styleText(['bold'], '-' + alias)}, ` : ''),
-               util.styleText(['bold'], '--' + name),
-               type === Boolean ? '' : util.styleText(['underline'], type?.name.toLowerCase() ?? 'string')
-            );
+         fail(
+            'Missing mandatory argument:',
+            (alias ? `${util.styleText(['bold'], '-' + alias)}, ` : ''),
+            util.styleText(['bold'], '--' + name),
+            type === Boolean ? '' : util.styleText(['underline'], type?.name.toLowerCase() ?? 'string')
+         );
 
    /* Finally, check that no NaNs are returned */
 
