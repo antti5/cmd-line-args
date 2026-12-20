@@ -1,4 +1,4 @@
-import cmdLineArgs from './cmdLineArgs.js';
+import cmdLineArgs from '../src/cmdLineArgs.ts';
 
 const args = cmdLineArgs(
    'grep',

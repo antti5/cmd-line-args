@@ -24,7 +24,7 @@ For positional arguments, mandatory arguments must be listed before optional arg
 
 The first two arguments to the wrapper are the name and description of the command. Additionally, each argument can be provided with a `description` property that contains a human-readable description.
 
-By default, the wrapper injects a `--help` or `-h` option that can be used to show usage help. If you need to use `-h` for some other purpose, pass `{ nohelp: true }` as the last argument to the wrapper.
+By default, the wrapper injects a `--help` or `-h` option that can be used to show usage help. If you need to use `-h` for some other purpose, pass `{ noHelp: true }` as the last argument to the wrapper.
 
 ## Example
 
@@ -53,20 +53,20 @@ If the program is run without any arguments, the program automatically exits and
 If the user runs the program with `--help` the full usage help is shown. The format of this usage help is fixed, but should follow common conventions.
 
     grep
-    
+
       Search for patterns in input
-    
+
     Synopsis
-    
+
       $ grep pattern [file...]
-    
+
     Positional arguments
-    
+
       pattern   Regular expression
       file      One or more filenames
-    
+
     Optional arguments
-    
+
       -v, --invert          Print non-matching lines
       -B, --before number   Print lines before context
       -A, --after number    Print lines after context

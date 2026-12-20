@@ -1,9 +1,9 @@
 {
    "name": "@antti5/cmd-line-args",
-   "version": "0.3.3",
+   "version": "0.4.0",
    "description": "Wrapper with positional arguments for \"command-line-args\" and \"command-line-usage\"",
    "type": "module",
-   "main": "cmdLineArgs.js",
+   "main": "dist/cmdLineArgs.js",
    "repository": {
       "type": "git",
       "url": "git+https://github.com/antti5/cmd-line-args.git"
@@ -15,7 +15,9 @@
    },
    "homepage": "https://github.com/antti5/cmd-line-args#readme",
    "scripts": {
-      "eslint": "eslint . --ignore-pattern \"node_modules/*\""
+      "eslint": "eslint . --ignore-pattern \"node_modules/*\"",
+      "types:check": "tsc --noEmit",
+      "prepack": "tsc"
    },
    "dependencies": {
       "command-line-args": "6.0.2",
@@ -24,7 +26,13 @@
    },
    "devDependencies": {
       "@eslint/js": "10.0.1",
+      "@types/command-line-args": "5.2.3",
+      "@types/command-line-usage": "5.0.4",
+      "@types/lodash": "4.17.28",
+      "@types/node": "26.6.12",
       "eslint": "10.7.0",
-      "globals": "17.7.0"
+      "globals": "17.7.0",
+      "typescript": "6.0.3",
+      "typescript-eslint": "8.76.0"
    }
 }

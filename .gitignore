@@ -3,3 +3,6 @@
 # NPM
 /node_modules
 npm-debug.log*
+
+# TypeScript output directory
+/dist
